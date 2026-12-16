@@ -61,4 +61,59 @@ public class StopwatchApp extends JFrame {
             }
         });
 
-        startButton.add
+        startButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (!timer.isRunning()) {
+                    timer.start();
+                }
+            }
+        });
+
+        stopButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                timer.stop();
+            }
+        });
+
+        recordButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                recordCount++;
+                recordedTimesArea.append(recordCount + " " + formatTime(elapsedSeconds) + "\n");
+            }
+        });
+
+        restartButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                timer.stop();
+                elapsedSeconds = 0;
+                recordCount = 0;
+                updateDisplay();
+                recordedTimesArea.setText("");
+                timer.start();
+            }
+        });
+    }
+
+    private void updateDisplay() {
+        timeLabel.setText(formatTime(elapsedSeconds));
+    }
+
+    private String formatTime(int totalSeconds) {
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+        return String.format("%02d:%02d", minutes, seconds);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                new StopwatchApp().setVisible(true);
+            }
+        });
+    }
+}
